@@ -8,17 +8,15 @@ const {
   questions
 } = Astro.props
 ---
-
 <div class="space-y-6 section" data-section={sectionKey}>
-  <div class="mt-14 mb-6 flex justify-center">
-    <h2 class="text-2xl font-bold px-6 py-3 bg-gray-100 border-2 border-gray-400 rounded-md text-center">
-        {index}) {title} — Máscara: {mask}
+
+  <div class="mt-16 mb-6 flex justify-center">
+    <h2 class="text-xl md:text-2xl font-bold px-6 py-3 bg-gray-100 border-2 border-gray-400 rounded-md text-center">
+      {index}) {title} — Máscara: {mask}
     </h2>
-    </div>
+  </div>
 
-
-  <!-- Header -->
-  <div class="grid grid-cols-[1fr_repeat(4,110px)] items-center text-center font-semibold text-sm border-b border-gray-300 pb-2">
+  <div class="hidden md:grid grid-cols-[1fr_repeat(4,110px)] items-center text-center font-semibold text-sm border-b border-gray-300 pb-2">
     <span class="text-left"></span>
     <span>Nunca</span>
     <span>A veces</span>
@@ -26,15 +24,42 @@ const {
     <span>Casi siempre</span>
   </div>
 
-  <!-- Preguntas -->
   {questions.map((q, i) => (
-    <div class="grid grid-cols-[1fr_repeat(4,110px)] items-center  ">
-      <p>{i + 1}. {q}</p>
+    <div class="border-b border-gray-200 py-4">
 
-      <input type="radio" name={`${prefix}${i + 1}`} value="1" class="mx-auto scale-110" />
-      <input type="radio" name={`${prefix}${i + 1}`} value="2" class="mx-auto scale-110" />
-      <input type="radio" name={`${prefix}${i + 1}`} value="3" class="mx-auto scale-110" />
-      <input type="radio" name={`${prefix}${i + 1}`} value="4" class="mx-auto scale-110" />
+      <!-- Desktop layout -->
+      <div class="hidden md:grid grid-cols-[1fr_repeat(4,110px)] items-center">
+        <p>{i + 1}. {q}</p>
+
+        <input type="radio" name={`${prefix}${i + 1}`} value="1" class="mx-auto scale-110" />
+        <input type="radio" name={`${prefix}${i + 1}`} value="2" class="mx-auto scale-110" />
+        <input type="radio" name={`${prefix}${i + 1}`} value="3" class="mx-auto scale-110" />
+        <input type="radio" name={`${prefix}${i + 1}`} value="4" class="mx-auto scale-110" />
+      </div>
+
+      <div class="md:hidden space-y-3">
+        <p class="font-medium">{i + 1}. {q}</p>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <label class="flex items-center gap-2">
+            <input type="radio" name={`${prefix}${i + 1}`} value="1" />
+            Nunca
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name={`${prefix}${i + 1}`} value="2" />
+            A veces
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name={`${prefix}${i + 1}`} value="3" />
+            Frecuentemente
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name={`${prefix}${i + 1}`} value="4" />
+            Casi siempre
+          </label>
+        </div>
+      </div>
+
     </div>
   ))}
 </div>
