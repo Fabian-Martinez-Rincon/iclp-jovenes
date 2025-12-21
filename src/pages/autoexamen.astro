@@ -1,0 +1,204 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+import AppHeader from "../components/Header.astro";
+import AppFooter from "../components/Footer.astro";
+import AutoExamenSection from "../components/AutoExamenSection.astro";
+---
+
+<Layout>
+  <AppHeader />
+
+  <section class="py-24 px-4">
+    <div class="max-w-5xl mx-auto bg-white border-4 border-black p-10 shadow-[8px_8px_0_rgba(0,0,0,0.25)]">
+
+      <h1 class="text-4xl font-black text-center mb-2">
+        🧠 Autoexamen Personal
+      </h1>
+
+      <p class="text-center text-lg mb-6">
+        “¿Qué máscara uso para proteger mis heridas?”
+      </p>
+
+      <p class="text-center text-sm mb-12 text-gray-600">
+        Marcá la opción que más te represente<br />
+        Nunca (1) · A veces (2) · Frecuentemente (3) · Casi siempre (4)
+      </p>
+
+      <!-- SECCIONES -->
+      <AutoExamenSection
+        index={1}
+        sectionKey="Rechazo"
+        title="Herida de Rechazo"
+        mask="Huida"
+        prefix="r"
+        questions={[
+          "Cuando algo me duele, desaparezco o me aíslo.",
+          "Me cuesta pedir ayuda porque siento que molesto.",
+          "Si alguien se acerca demasiado, me alejo para protegerme.",
+          "Prefiero callar mis emociones antes que expresarlas.",
+          "Siento que no tengo derecho a ocupar lugar u opinar.",
+          "En grupos sociales tiendo a irme a un costado.",
+          "A veces pienso que la gente estaría mejor sin mí."
+        ]}
+      />
+
+      <AutoExamenSection
+        index={2}
+        sectionKey="Abandono"
+        title="Herida de Abandono"
+        mask="Dependencia"
+        prefix="a"
+        questions={[
+            "Si alguien tarda en contestar, me siento ansioso o triste.",
+            "Me esfuerzo demasiado para ser querido y que no me dejen.",
+            "Me cuesta soltar personas aun cuando me lastiman.",
+            "Siento que valgo menos si no soy elegido o tomado en cuenta.",
+            "Hago cosas que no quiero para que otros no se enojen conmigo.",
+            "Siento que necesito a alguien para estar bien emocionalmente.",
+            "Si hacen planes sin mí, me siento reemplazado."
+        ]}
+        />
+
+            
+        <AutoExamenSection
+            index={3}
+            sectionKey="Traición"
+            title="Herida de Traición"
+            mask="Control"
+            prefix="t"
+            questions={[
+                "Me cuesta confiar en que otros harán las cosas bien.",
+                "Me irrita la lentitud o improvisación de los demás.",
+                "Necesito supervisar o controlar los detalles.",
+                "Siento ansiedad cuando no tengo el control.",
+                "Prefiero hacer todo yo antes que delegar.",
+                "Si confío en alguien y falla, me cuesta perdonar.",
+                "Me cuesta depender de alguien más."
+            ]}
+            />
+
+        <AutoExamenSection
+            index={4}
+            sectionKey="Humillación"
+            title="Herida de Humillación"
+            mask="Masoquista"
+            prefix="h"
+            questions={[
+                "Permito malos tratos porque siento que no merezco algo mejor.",
+                "Me cuesta decir NO aunque me lastime.",
+                "Me siento culpable cuando recibo algo bueno.",
+                "Me pongo en último lugar para que otros estén bien.",
+                "Minimizo mis logros para no incomodar.",
+                "Suelo tener una mirada negativa de mi vida o miro mucho el pasado, lo que me hicieron.",
+                "Creo que tengo que esforzarme mucho para valer algo."
+            ]}
+            />
+
+        <AutoExamenSection
+            index={5}
+            sectionKey="Injusticia"
+            title="Herida de Injusticia"
+            mask="Rigidez"
+            prefix="i"
+            questions={[
+                "Me cuesta equivocarme; soy muy exigente conmigo mismo.",
+                "Me molesta que otros no den lo mismo que yo doy.",
+                "Me cuesta disfrutar si no está todo en orden.",
+                "Si las cosas no son perfectas, siento frustración.",
+                "Soy muy duro conmigo y con los demás.",
+                "A veces juzgo a otros por no esforzarse lo suficiente.",
+                "Me cuesta descansar sin culpa."
+            ]}
+        />
+
+
+      <!-- BOTÓN -->
+      <div class="text-center mt-12">
+        <button
+          id="calculate"
+          class="border-4 border-black px-10 py-3 font-bold hover:bg-black hover:text-white transition"
+        >
+          Ver resultado
+        </button>
+      </div>
+
+      <!-- RESULTADOS -->
+      <div id="results" class="hidden mt-10 border-4 border-black p-6 bg-gray-50">
+        <h3 class="text-2xl font-bold mb-4">📊 Resultados</h3>
+        <div id="result-content" class="space-y-2"></div>
+        <br>
+        <p>🔍 La máscara con mayor puntaje es la que más usás para protegerte</p>
+      </div>
+
+    </div>
+  </section>
+
+  <AppFooter />
+</Layout>
+
+<!-- SCRIPT (igual al tuyo) -->
+<script>
+  const button = document.getElementById('calculate')
+  const resultsBox = document.getElementById('results')
+  const resultContent = document.getElementById('result-content')
+
+  button.addEventListener('click', () => {
+    const sections = document.querySelectorAll('.section')
+    let html = ''
+
+    sections.forEach(section => {
+      const title = section.dataset.section
+      const inputs = section.querySelectorAll('input[type="radio"]:checked')
+      let total = 0
+
+      inputs.forEach(i => total += Number(i.value))
+
+      let level = 'Bajo'
+      if (total >= 21) level = 'Alto'
+      else if (total >= 14) level = 'Medio'
+
+      html += `<p><strong>${title}</strong>: ${total} puntos (${level})</p>`
+    })
+
+    resultContent.innerHTML = html
+    resultsBox.classList.remove('hidden')
+  })
+</script>
+
+<style>
+  .options-header,
+  .question-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .options-header {
+    margin-bottom: 1rem;
+    font-weight: bold;
+  }
+
+  .options-right {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    justify-items: center;
+  }
+
+  .question-row {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  input[type="radio"] {
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+  }
+
+  p {
+    font-weight: 500;
+  }
+</style>

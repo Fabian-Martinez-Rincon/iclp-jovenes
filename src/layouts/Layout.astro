@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="http://iglesiacristianadelaplata.com/wp-content/uploads/2024/01/LOGO-NEGRO-ICLP-SIN-FONDO.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Iglesia Cristiana La Plata | Jovenes
+		</title>
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style>
+
+:root{
+	--main-bg: #FEFFF0;
+	--blue: #BAE6FF;
+	--yellow: #FFDC58;
+}
+
+html,
+body {
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	background-color: var(--main-bg);
+	font-family: "Space Grotesk", sans-serif;
+	scroll-behavior: smooth;
+}
+
+
+</style>

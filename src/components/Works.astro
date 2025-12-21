@@ -1,0 +1,94 @@
+---
+import Bars from "./Bars.astro"
+
+import svgUnderline from '../assets/underline.svg'
+import arrowCard from '../assets/arrow-card.svg'
+import no_es from '../assets/ministerios/no_es.png'
+import jovenes from '../assets/ministerios/jovenes.png'
+import cultos from '../assets/ministerios/cultos2.png'
+import mundo_universitario from '../assets/ministerios/mundo_universitario.webp'
+
+const portfolio = [
+  { 
+    name: 'No es entretenimiento',
+    desc: `Todos los Jueves a las 20:30hs en vivo por YouTube`,
+    cover: no_es.src,
+    href: 'https://www.youtube.com/live/NiuWR9ihnZ4?si=EzVC_r-loLktnXOK'
+  },
+  { 
+    name: 'ICLP - Jovenes',
+    desc: `Todos los sábados a las 19:00hs en ICLP`,
+    cover: jovenes.src,
+    href: 'https://www.youtube.com/live/_lzEl-7OT28?si=X7N4GWE5JhDqvFJk'
+  },
+  { 
+    name: 'Mundo Universitario',
+    desc: `Jóvenes universitarios apasionados por Jesús, unidos por la fe y el amor.`,
+    cover: mundo_universitario.src,
+    href: 'https://www.instagram.com/mundo__universitario/'
+  },
+  { 
+    name: 'Reunión General',
+    desc: `Domingos 9hs y 18hs | Miércoles 19hs`,
+    cover: cultos.src,
+    href: 'https://www.youtube.com/@iglesiacristianalp'
+  }
+]
+
+---
+
+<section class="py-25 space-y-10 px-5" id="work">
+  <div class="max-w-md mx-auto relative">
+    <h1 class="text-4xl font-medium text-center">
+      Un poco sobre nosotros
+    </h1>
+    <img
+      src={svgUnderline.src}
+      alt="arrow"
+      width="140"
+      class="absolute left-1/2 -translate-x-1/2 -bottom-1"
+    />
+  </div>
+
+  <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+    {portfolio.map(item => (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="
+          flex flex-col bg-white p-6
+          group relative transition-all duration-300
+          hover:shadow-[6px_6px_0px_rgba(0,0,0,0.35)]
+        "
+      >
+        <div class="w-full h-[280px] overflow-hidden border-2">
+          <img
+            src={item.cover}
+            alt=""
+            class="
+              w-full h-full object-cover
+              transition-transform duration-300
+              group-hover:scale-105
+            "
+          />
+        </div>
+
+        <div class="space-y-2 pt-5">
+          <div class="flex pr-2 items-center">
+            <h2 class="text-2xl font-medium flex-1">
+              {item.name}
+            </h2>
+            <img src={arrowCard.src} alt="arrow" width="28" />
+          </div>
+
+          <p class="text-base mr-10">
+            {item.desc}
+          </p>
+        </div>
+
+        <Bars />
+      </a>
+    ))}
+  </div>
+</section>
